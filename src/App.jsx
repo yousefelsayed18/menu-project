@@ -7,6 +7,10 @@ import Navbar from "./Components/Navbar/Navbar";
 import Cardcode from "./Components/Cardcode/Cardcode";
 import Header from "./Components/Header/Header";
 import { items } from "./Components/Arrcode/Arrcode";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+AOS.init();
 
 function App() {
   const [count, setCount] = useState(0);
