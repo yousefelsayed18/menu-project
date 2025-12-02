@@ -2,13 +2,14 @@ import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
-import "flowbite/dist/flowbite.js";
 import Navbar from "./Components/Navbar/Navbar";
 import Cardcode from "./Components/Cardcode/Cardcode";
 import Header from "./Components/Header/Header";
 import { items } from "./Components/Arrcode/Arrcode";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import "flowbite/dist/flowbite.js";
+
 
 AOS.init();
 

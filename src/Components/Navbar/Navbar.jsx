@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-
 export default function Navbar({ filterBySearch }) {
   const [SearchItem, setSearchItem] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
 
   function onSearch() {
     filterBySearch(SearchItem);
@@ -11,24 +11,16 @@ export default function Navbar({ filterBySearch }) {
     <>
       <nav className="bg-dark fixed w-full z-20 top-0 start-0 border-b border-default">
         <div className="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-3">
-
           <span className="text-red-500 text-xl">مطعم جديد</span>
 
           <div className="flex items-center md:order-2">
-
             <button
-              data-collapse-toggle="navbar-search"
+              onClick={() => setIsOpen(!isOpen)}
               type="button"
-              aria-controls="navbar-search"
-              aria-expanded="false"
               className="md:hidden flex items-center justify-center text-body hover:text-heading
                          bg-transparent rounded-base w-10 h-10 focus:outline-none"
             >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
                 <path
                   stroke="currentColor"
                   strokeLinecap="round"
@@ -40,7 +32,11 @@ export default function Navbar({ filterBySearch }) {
 
             <div className="relative hidden md:block">
               <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                <svg className="w-4 h-4 text-body" fill="none" viewBox="0 0 24 24">
+                <svg
+                  className="w-4 h-4 text-body"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     stroke="currentColor"
                     strokeLinecap="round"
@@ -69,12 +65,15 @@ export default function Navbar({ filterBySearch }) {
           </div>
 
           <div
-            id="navbar-search"
-            className="hidden w-full md:hidden mt-3"
+            className={`${isOpen ? "block" : "hidden"} w-full md:hidden mt-3`}
           >
             <div className="relative w-full">
               <div className="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                <svg className="w-4 h-4 text-body" fill="none" viewBox="0 0 24 24">
+                <svg
+                  className="w-4 h-4 text-body"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
                   <path
                     stroke="currentColor"
                     strokeLinecap="round"
@@ -84,7 +83,6 @@ export default function Navbar({ filterBySearch }) {
                 </svg>
               </div>
 
-              
               <input
                 onChange={(e) => setSearchItem(e.target.value)}
                 value={SearchItem}
@@ -101,7 +99,6 @@ export default function Navbar({ filterBySearch }) {
               </button>
             </div>
           </div>
-
         </div>
       </nav>
     </>
